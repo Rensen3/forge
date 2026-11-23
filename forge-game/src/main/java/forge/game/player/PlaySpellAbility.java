@@ -207,7 +207,8 @@ public class PlaySpellAbility {
                     || part instanceof CostRemoveAnyCounter
                     || part instanceof CostMill
                     || part instanceof CostSacrifice
-                    || part instanceof CostCollectEvidence) {
+                    || part instanceof CostCollectEvidence
+                    || part instanceof CostExiledMoveToGrave) {
                 PaymentDecision pd = part.accept(hcd);
 
                 if (pd == null) {
