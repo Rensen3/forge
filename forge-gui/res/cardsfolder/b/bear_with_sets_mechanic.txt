@@ -1,0 +1,13 @@
+Name:Bear with Set's Mechanic
+ManaCost:1 G
+Types:Creature Bear
+PT:2/2
+K:Vigilance
+T:Mode$ Phase | Phase$ EndCombat | ValidPlayer$ You | Static$ True | FirstCombat$ True | Execute$ TrigAddCombat | TriggerZones$ Battlefield | IsPresent$ Effect.namedAggresive Keyword Effect | PresentZone$ Command | PresentCompare$ EQ0 | TriggerDescription$ Aggressive (During your turn, there is an additional combat phase after the first, and only creatures with aggressive may attack during it.)
+SVar:TrigAddCombat:DB$ AddPhase | ExtraPhase$ Combat | ExtraPhaseDelayedTrigger$ DelTrigStatic | ExtraPhaseDelayedTriggerExecute$ TrigEffect | SubAbility$ CreateEffect
+SVar:CreateEffect:DB$ Effect | Name$ Aggressive Keyword Effect | Duration$ UntilEndOfCombat
+SVar:DelTrigStatic:Mode$ Phase | Static$ True | Phase$ BeginCombat | TriggerDescription$ After this combat phase, there is an additional combat phase. Only creatures with aggressive may attack during it.
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ ForbidAttack | Duration$ UntilEndOfCombat | Name$ Aggressive Combat Phase 
+SVar:ForbidAttack:Mode$ CantAttack | ValidCard$ Creature.!HasSVar AggressiveKeyword | Description$ Only creatures with aggressive may attack
+SVar:AggressiveKeyword:Number$0
+Oracle:Vigilance\nAggressive (During your turn, there is an additional combat phase after the first, and only creatures with aggressive may attack during it.)
