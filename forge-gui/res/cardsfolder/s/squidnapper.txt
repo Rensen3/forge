@@ -1,0 +1,13 @@
+Name:Squidnapper
+ManaCost:3 U U
+Types:Creature Squid Pirate
+PT:3/4
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigRememberPlayer | TriggerDescription$ When CARDNAME enters, gain control of target creature an opponent controls until CARDNAME leaves the battlefield or that player pays the ransom.
+SVar:TrigRememberPlayer:DB$ Pump | Defined$ Self | RememberObjects$ TargetedController | IsPresent$ Card.Self | SubAbility$ DBGainControl
+SVar:DBGainControl:DB$ GainControl | TgtPrompt$ Choose target creature an opponent controls | ValidTgts$ Creature.OppCtrl | LoseControl$ LeavesPlay,StaticCommandCheck | StaticCommandCheckSVar$ Ransom | StaticCommandSVarCompare$ LTRansomPaid | SpellDescription$ Gain control of target creature an opponent controls until CARDNAME leaves the battlefield or that player pays the ransom.
+A:ST$ StoreSVar | Cost$ 6 PayLife<2> | Activator$ Player.IsRemembered | SVar$ RansomPaid | Type$ Number | Expression$ 1 | SubAbility$ ForgetRemembered | CostDesc$ Ransom - | SpellDescription$ {6} and 2 life
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | Static$ True | ValidCard$ Card.Self | Execute$ ForgetRemembered
+SVar:ForgetRemembered:DB$ Cleanup | ClearRemembered$ True
+SVar:Ransom:Number$0
+SVar:RansomPaid:Number$0
+Oracle:When Squidnapper enters, gain control of target creature an opponent controls until Squidnapper leaves the battlefield or that player pays the ransom.\nRansom — {6} and 2 life

@@ -1,0 +1,7 @@
+Name:Avacyn's Collar, the Symbol of Her Church
+ManaCost:1 W
+Types:Artifact Equipment
+SVar:AttachAILogic:Curse
+S:Mode$ CantAttack,CantBlock,CantBeActivated,CantTransform | ValidCard$ Card.EquippedBy | Description$ Equipped creature can't attack, block, or transform, and its activated abilities can't be activated.
+A:AB$ Attach | Cost$ 3 | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | SorcerySpeed$ True | AILogic$ Curse | PrecostDesc$ Shackle | SpellDescription$ ({3}: Attach to target creature you don't control. Shackle only as a sorcery.)
+Oracle:Equipped creature can't attack, block, or transform, and its activated abilities can't be activated.\nShackle {3} ({3}: Attach to target creature you don't control. Shackle only as a sorcery.)

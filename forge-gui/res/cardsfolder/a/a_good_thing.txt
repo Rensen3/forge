@@ -1,0 +1,11 @@
+Name:A Good Thing
+ManaCost:4 W B
+Types:Enchantment
+S:Mode$ CantTarget,CantSacrifice,CantExile | ValidCard$ Card.Self | ValidTarget$ Card.Self | ValidCause$ SpellAbility.YouCtrl | Activator$ You | Secondary$ True | Description$ Spells and abilities you control can't destroy, exile, target, or cause you to sacrifice CARDNAME.
+R:Event$ Destroy | ActiveZones$ Battlefield | ValidCard$ Card.Self | ValidCause$ SpellAbility.YouCtrl | Layer$ Canthappen | Description$ Spells and abilities you control can't destroy, exile, target, or cause you to sacrifice CARDNAME.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigDoubleLife | TriggerDescription$ At the beginning of your upkeep, double your life total. Then, if you have 1,000 or more life, you lose the game.
+SVar:TrigDoubleLife:DB$ SetLife | LifeAmount$ Y | SubAbility$ LoseGame
+SVar:LoseGame:DB$ LosesGame | Defined$ You | ConditionCheckSVar$ X | ConditionSVarCompare$ GE1000
+SVar:X:Count$YourLifeTotal
+SVar:Y:Count$YourLifeTotal/Twice
+Oracle:Spells and abilities you control can't destroy, exile, target, or cause you to sacrifice A Good Thing.\nAt the beginning of your upkeep, double your life total. Then, if you have 1,000 or more life, you lose the game.

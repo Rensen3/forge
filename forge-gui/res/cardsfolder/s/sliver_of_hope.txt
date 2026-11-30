@@ -1,0 +1,8 @@
+Name:Sliver of Hope
+ManaCost:3 W
+Types:Creature Sliver
+PT:3/3
+S:Mode$ Continuous | Affected$ Permanent.Sliver+YouCtrl | AddReplacementEffect$ Hope | Description$ Slivers you control have hope. (Prevent all damage that would be dealt to attacking creatures with hope.)
+SVar:Hope:Event$ DamageDone | ActiveZones$ Battlefield | Prevent$ True | ValidTarget$ Card.Self+attacking | Description$ Hope (Prevent all damage that would be dealt to attacking creatures with hope.)
+SVar:PlayMain1:TRUE
+Oracle:Slivers you control have hope. (Prevent all damage that would be dealt to attacking creatures with hope.)

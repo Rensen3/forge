@@ -1,0 +1,10 @@
+Name:Friarball
+ManaCost:3 W
+Types:Sorcery
+A:SP$ Token | TokenAmount$ 1 | TokenScript$ w_2_2_monk | TokenOwner$ You | SpellDescription$ Create a 2/2 white Monk creature token.
+T:Mode$ SpellCast | ValidCard$ Card.Self | TriggerZones$ Stack | Execute$ DBCopy | TriggerDescription$ Coststorm (When you cast this spell, copy it for each different mana value among other spells and lands you've played this turn.)
+SVar:DBCopy:DB$ CopySpellAbility | Defined$ TriggeredSpellAbility | Amount$ CoststormCount | MayChooseTarget$ True
+SVar:CoststormCount:Count$ThisTurnCast_Card.YouCtrl+!CastSaSource+!cmcEQ0$DifferentCardManaCost/Plus.LandPlayed
+SVar:LandPlayed:Count$Compare PlayerCountPropertyYou$LandsPlayed EQ0.CountCMC0.1
+SVar:CountCMC0:Count$ThisTurnCast_Card.YouCtrl+cmcEQ0
+Oracle:Create a 2/2 white Monk creature token.\nCoststorm (When you cast this spell, copy it for each different mana value among other spells and lands you've played this turn.)

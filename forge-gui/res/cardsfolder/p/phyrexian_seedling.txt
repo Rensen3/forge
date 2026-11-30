@@ -1,0 +1,10 @@
+Name:Phyrexian Seedling
+ManaCost:2 G
+Types:Creature Phyrexian Plant
+PT:0/0
+K:etbCounter:P1P1:1
+T:Mode$ DamageDealtOnce | ValidSource$ Card.Self | Execute$ TrigProliferate | Static$ True | TriggerZones$ Battlefield | TriggerDescription$ Proliferatelink (Damage dealt by this creature also causes you to proliferate that many times. You proliferate before checking for lethal damage on creatures.)
+SVar:TrigProliferate:DB$ Proliferate | Amount$ X
+SVar:X:TriggerCount$DamageAmount
+DeckHas:Ability$Counters
+Oracle:Phyrexian Seedling enters the battlefield with a +1/+1 counter on it.\nProliferatelink (Damage dealt by this creature also causes you to proliferate that many times. You proliferate before checking for lethal damage on creatures.)

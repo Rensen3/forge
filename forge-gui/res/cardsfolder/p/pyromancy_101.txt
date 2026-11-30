@@ -1,0 +1,13 @@
+Name:Pyromancy 101
+ManaCost:R
+Types:Sorcery
+A:SP$ DealDamage | NumDmg$ 1 | ValidTgts$ Any | SubAbility$ DBBranch | SpellDescription$ CARDNAME deals 1 damage to any target.
+SVar:DBBranch:DB$ Branch | BranchConditionSVar$ Count$ValidStack Card.Self+!token | TrueSubAbility$ ChooseCreature
+SVar:ChooseCreature:DB$ ChooseCard | Choices$ Creature.YouCtrl | Mandatory$ True | ImprintChosen$ True | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+S:Mode$ Continuous | Affected$ Card.IsImprinted | EffectZone$ Exile | AddAbility$ PlayTeached | Description$ Teach {1}{R} (Then exile this spell taught to a creature you control. For as long as this card remains exiled, that creature has "{T}: Copy the exiled card. You may cast the copy for its teach cost.")
+SVar:PlayTeached:AB$ Play | Cost$ T | Defined$ OriginalHost | PlayCost$ 1 R | CopyCard$ True | SpellDescription$ Copy the exiled card. You may cast the copy for its teach cost.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsImprinted | Static$ True | Execute$ DBCleanupImprint
+T:Mode$ ChangesZone | Origin$ Exile | Destination$ Any | ValidCard$ Card.Self | Static$ True | Execute$ DBCleanupImprint
+SVar:DBCleanupImprint:DB$ Cleanup | ClearImprinted$ True
+Oracle:Pyromancy 101 deals 1 damage to any target.\nTeach {1}{R} (Then exile this spell taught to a creature you control. For as long as this card remains exiled, that creature has "{T}: Copy the exiled card. You may cast the copy for its teach cost.")
