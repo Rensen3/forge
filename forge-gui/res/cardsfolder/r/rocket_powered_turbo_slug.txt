@@ -1,0 +1,11 @@
+Name:Rocket-Powered Turbo Slug
+ManaCost:3 R
+Types:Creature Slug
+PT:3/1
+A:ST$ ChangeZone | Cost$ 0 | ActivationZone$ Hand | Origin$ Hand | Destination$ Battlefield | Defined$ Self | Tapped$ True | Attacking$ True | ActivationPhases$ Declare Attackers | PlayerTurn$ True | SubAbility$ DelTrig | SpellDescription$ Super haste (This may attack the turn before you cast it. (You may put this card from your hand onto the battlefield tapped and attacking during your declare attackers step. If you do, you lose the game at the beginning of your next turn's end step unless you pay this card's mana cost during that turn.))
+SVar:DelTrig:DB$ DelayedTrigger | Mode$ Phase | Phase$ Untap | ValidPlayer$ You | Execute$ TrigEffect | Static$ True
+SVar:TrigEffect:DB$ Effect | RememberLKI$ Self | Abilities$ PayPact | Triggers$ LoseTrigger
+SVar:PayPact:ST$ ChangeZone | Cost$ 0 | ActivationZone$ Command | UnlessCost$ DefinedCost_Remembered | UnlessPayer$ You | UnlessSwitched$ True | Defined$ Self | Origin$ Command | Destination$ Exile | SpellDescription$ You lose the game at the beginning of this turn's end step unless you pay this card's mana cost during that turn.
+SVar:LoseTrigger:Mode$ Phase | Phase$ End of Turn | ValidPlayer$ You | Execute$ TrigLoseGame | Static$ True
+SVar:TrigLoseGame:DB$ LosesGame | Defined$ You
+Oracle:Super haste (This may attack the turn before you cast it. (You may put this card from your hand onto the battlefield tapped and attacking during your declare attackers step. If you do, you lose the game at the beginning of your next turn's end step unless you pay this card's mana cost during that turn.))
