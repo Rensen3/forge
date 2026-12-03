@@ -1,0 +1,7 @@
+Name:Jester's Sombrero
+ManaCost:2
+Types:Artifact
+A:AB$ Pump | Cost$ 2 T Sac<1/CARDNAME> | ValidTgts$ Player | SubAbility$ DBChoose | SpellDescription$ Look at target player's sideboard, choose three cards from it, and remove those cards from the match.
+SVar:DBChoose:DB$ ChooseCard | Defined$ You | ChoiceZone$ Sideboard | Amount$ 3 | RememberChosen$ True | ControlledByPlayer$ ParentTarget | SubAbility$ DBRemove
+SVar:DBRemove:DB$ RemoveFromMatch | Defined$ Remembered
+Oracle:{2}, {T}, Sacrifice this artifact: Look at target player's sideboard, choose three cards from it, and remove those cards from the match.
