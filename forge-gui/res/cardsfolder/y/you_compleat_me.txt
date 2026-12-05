@@ -1,0 +1,16 @@
+Name:You Compleat Me
+ManaCost:1 B B
+Types:Sorcery
+A:SP$ SetLife | Defined$ You | LifeAmount$ 10 | ConditionCheckSVar$ X | ConditionSVarCompare$ GT10 | SubAbility$ DBEffect | SpellDescription$ If your life total is greater than 10, it becomes 10. For the rest of the game, your maximum life total is 10. You get an emblem with "Pay 2 life: Add one mana of any color" and "At the beginning of your upkeep, you draw a card and you lose 1 life."
+SVar:DBEffect:DB$ Effect | ReplacementEffects$ LimitEffect | Duration$ Permanent | SubAbility$ DBEmblem
+SVar:DBEmblem:DB$ Effect | Abilities$ GainMana | Triggers$ DrawCards | Duration$ Permanent | Name$ Emblem — You Compleat Me
+SVar:LimitEffect:Event$ GainLife | ActiveZones$ Command | ValidPlayer$ You | ReplaceWith$ LimitedGain | Description$ For the rest of the game, your maximum life total is 10.
+SVar:LimitedGain:DB$ ReplaceEffect | VarName$ LifeGained | VarValue$ LifeGainLimit
+SVar:GainMana:AB$ Mana | Cost$ PayLife<2> | Produced$ Any | ActivationZone$ Command | SpellDescription$ Add one mana of any color.
+SVar:DrawCards:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Command | Execute$ TrigDraw | TriggerDescription$ At the beginning of your upkeep, you draw a card and you lose 1 life.
+SVar:TrigDraw:DB$ Draw | Defined$ You | NumCards$ 1 | SubAbility$ DBLoseLife
+SVar:DBLoseLife:DB$ LoseLife | Defined$ You | LifeAmount$ 1
+SVar:LifeGainLimit:ReplaceCount$LifeGained/LimitMax.Difference
+SVar:Difference:Number$10/Minus.X
+SVar:X:Count$YourLifeTotal
+Oracle:If your life total is greater than 10, it becomes 10. For the rest of the game, your maximum life total is 10. You get an emblem with "Pay 2 life: Add one mana of any color" and "At the beginning of your upkeep, you draw a card and you lose 1 life."

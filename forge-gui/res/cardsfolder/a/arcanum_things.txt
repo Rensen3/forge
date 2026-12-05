@@ -1,0 +1,13 @@
+Name:Arcanum Things
+ManaCost:1 W
+Types:Artifact Equipment
+K:Equip:2
+S:Mode$ Continuous | AffectedDefined$ Equipped | Affected$ Creature | AddKeyword$ Flying | Description$ Equipped creature has flying.
+A:AB$ ChooseCard | Cost$ 2 W | ChoiceZone$ Hand | Choices$ Equipment | ConditionDefined$ Self | ConditionPresent$ Card.!equipping | RememberChosen$ True | SubAbility$ DBChooseIfEquipped | PrecostDesc$ Equipment swap | SpellDescription$ ({2}{W}: Exchange this Equipment with an Equipment card in your hand. If this Equipment was attached to a creature, attach the new Equipment to that creature.)
+SVar:DBChooseIfEquipped:DB$ ChooseCard | ChoiceZone$ Hand | Choices$ Equipment.CanEnchantEquippedBy | ConditionDefined$ Self | ConditionPresent$ Card.equipping | RememberChosen$ True | SubAbility$ DBImprint
+SVar:DBImprint:DB$ Pump | ImprintCards$ Equipped | SubAbility$ DBExchange
+SVar:DBExchange:DB$ ExchangeZone | Zone2$ Hand | ValidExchange$ Card.IsRemembered | Mandatory$ True | SubAbility$ DBAttach
+SVar:DBAttach:DB$ Attach | Defined$ Imprinted | Object$ Remembered | ConditionCheckSVar$ SwapSuccessful | ConditionSVarCompare$ GE1 | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True | ClearChosenCard$ True
+SVar:SwapSuccessful:Count$Valid Card.IsRemembered
+Oracle:Equipped creature has flying.\nEquip {2}\nEquipment swap {2}{W} ({2}{W}: Exchange this Equipment with an Equipment card in your hand. If this Equipment was attached to a creature, attach the new Equipment to that creature.)
