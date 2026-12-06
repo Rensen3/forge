@@ -574,21 +574,8 @@ public class ChangeZoneEffect extends SpellAbilityEffect {
                 tgtCards = GameActionUtil.orderCardsByTheirOwners(game, tgtCards, destination, sa);
             }
         }
-        // Flicker it and the whole Host and Augment return connected as a singular creature.
-        if (destination.equals(ZoneType.Battlefield)
-                && (sa.getParamOrDefault("Defined", "").contains("Remembered")
-                || sa.getParamOrDefault("Defined", "").contains("Triggered"))) {
-            for (Card c: tgtCards.threadSafeIterable()) {
-                Card augment = c.getAugmentedWith();
-                if (augment != null && tgtCards.contains(c) && tgtCards.contains(augment)) {
-                    Card augmentedCard = AugmentEffect.augment(sa, c, augment);
-                    if (augmentedCard != null) {
-                        tgtCards.remove(c);
-                        tgtCards.remove(augment);
-                        tgtCards.add(augmentedCard);
-                    }
-                }
-            }
+        if (destination.equals(ZoneType.Battlefield)) {
+            tgtCards = combineReturningAugments(sa, tgtCards);
         }
 
         for (final Card tgtC : tgtCards) {
@@ -958,6 +945,38 @@ public class ChangeZoneEffect extends SpellAbilityEffect {
                 p.shuffle(sa);
             }
         }
+    }
+
+    /**
+     * Flicker: a host that returns to the battlefield together with its augment returns combined with it, as one
+     * creature ("Flicker it and the whole Host and Augment return connected as a singular creature", Mark Rosewater,
+     * Blogatog, 2017-11-17). Only for the cards an effect brings back by Defined (Remembered, Triggered): the augment
+     * is added when it is still in the zone its host returns from, since flicker scripts that remember their target
+     * (RememberTargets) remember only the host.
+     */
+    private static CardCollectionView combineReturningAugments(final SpellAbility sa, CardCollectionView cards) {
+        final String defined = sa.getParamOrDefault("Defined", "");
+        if (!defined.contains("Remembered") && !defined.contains("Triggered")) {
+            return cards;
+        }
+        final CardCollection result = new CardCollection(cards);
+        for (final Card c : cards) {
+            final Card augment = c.getAugmentedWith();
+            if (augment != null && !result.contains(augment) && c.getZone() != null && augment.getZone() != null
+                    && augment.getZone().getZoneType() == c.getZone().getZoneType()) {
+                result.add(augment);
+            }
+        }
+        for (final Card c : result.threadSafeIterable()) {
+            final Card augment = c.getAugmentedWith();
+            if (augment != null && result.contains(augment)) {
+                final Card combined = AugmentEffect.augment(sa, c, augment);
+                if (combined != null) {
+                    result.remove(augment);
+                }
+            }
+        }
+        return result;
     }
 
     /**
@@ -1376,6 +1395,9 @@ public class ChangeZoneEffect extends SpellAbilityEffect {
             int libraryPos = hiddenChoices.get(player).libraryPos;
             List<ZoneType> origin = hiddenChoices.get(player).origin;
             ZoneType destination = hiddenChoices.get(player).destination;
+            if (destination.equals(ZoneType.Battlefield) && defined) {
+                chosenCards = new CardCollection(combineReturningAugments(sa, chosenCards));
+            }
             CardCollection movedCards = new CardCollection();
             Player decider = Objects.requireNonNullElse(chooser, player);
 
