@@ -1,0 +1,11 @@
+Name:Seer of the Bright Side
+ManaCost:1 B
+Types:Creature Human Assassin
+PT:4/4
+K:etbCounter:CAGE:2
+S:Mode$ CantAttack,CantBlock | AffectedDefined$ Self | Affected$ Card.counters_GE1_CAGE | Description$ This creature can't attack or block as long as it has a cage counter on it.
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | IsPresent$ Card.Self+counters_GE1_CAGE | Execute$ TrigRemoveCtr | TriggerDescription$ At the beginning of your upkeep, remove a cage counter from CARDNAME. When the last cage counter is removed this way, destroy target creature an opponent controls.
+SVar:TrigRemoveCtr:DB$ RemoveCounter | Defined$ Self | CounterType$ CAGE | CounterNum$ 1 | SubAbility$ DBImmediateTrigger | TriggerDescription$ At the beginning of your upkeep, remove a cage counter from CARDNAME. When the last cage counter is removed this way, destroy target creature an opponent controls.
+SVar:DBImmediateTrigger:DB$ ImmediateTrigger | ConditionDefined$ Self | ConditionPresent$ Card.counters_EQ0_CAGE | Execute$ TrigDestroy | TriggerDescription$ When the last cage counter is removed this way, destroy target creature an opponent controls.
+SVar:TrigDestroy:DB$ Destroy | ValidTgts$ Creature.OppCtrl
+Oracle:This creature enters with two cage counters on it.\nThis creature can't attack or block as long as it has a cage counter on it.\nAt the beginning of your upkeep, remove a cage counter from this creature. When the last cage counter is removed this way, destroy target creature an opponent controls.

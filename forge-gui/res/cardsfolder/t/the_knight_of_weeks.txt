@@ -1,0 +1,14 @@
+Name:The Knight of Weeks
+ManaCost:W
+Types:Legendary Creature Human Knight
+PT:1/1
+K:Lifelink
+K:Vigilance
+K:First Strike
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigPutCounter | TriggerDescription$ At the beginning of your combat step and whenever another Knight enters the battlefield under your control, put a day counter on The Knight of Weeks.
+T:Mode$ ChangesZone | ValidCard$ Knight.YouCtrl+Other | Destination$ Battlefield | TriggerZones$ Battlefield | Execute$ TrigPutCounter | Secondary$ True | TriggerDescription$ At the beginning of your combat step and whenever another Knight enters the battlefield under your control, put a day counter on The Knight of Weeks.
+SVar:TrigPutCounter:DB$ PutCounter | Defined$ Self | CounterType$ DAY
+S:Mode$ Continuous | AffectedDefined$ Self | AddPower$ X | AddToughness$ X | Description$ The Knight of Weeks gets +7/+7 for every seven day counters on it.
+SVar:X:SVar$Y/Times.7
+SVar:Y:Count$CardCounters.DAY/DivideEvenlyDown.7
+Oracle:Lifelink, vigilance, first strike\nAt the beginning of your combat step and whenever another Knight enters the battlefield under your control, put a day counter on The Knight of Weeks.\nThe Knight of Weeks gets +7/+7 for every seven day counters on it.

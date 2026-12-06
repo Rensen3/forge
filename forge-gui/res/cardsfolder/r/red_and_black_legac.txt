@@ -1,0 +1,16 @@
+Name:Red and Black Legac
+ManaCost:1 BR
+Types:Creature Lizard
+PT:1/2
+K:ETBReplacement:Other:ETBBranch
+SVar:ETBBranch:DB$ Branch | BranchConditionSVar$ SVar$PaidB/Plus.PaidR | BranchConditionSVarCompare$ EQ2 | TrueSubAbility$ ChooseCounter | FalseSubAbility$ DeathtouchCounter | SpellDescription$ If you spent black mana on this creature, it enters with a deathtouch counter. If you spent red mana on this creature, it enters with a first strike counter. If you spent both, you choose which one counter it enters with.
+SVar:ChooseCounter:DB$ PutCounter | CounterType$ Deathtouch,First Strike
+SVar:DeathtouchCounter:DB$ PutCounter | CounterType$ Deathtouch | ConditionManaSpent$ B | SubAbility$ FirstStrikeCounter
+SVar:FirstStrikeCounter:DB$ PutCounter | CounterType$ First Strike | ConditionManaSpent$ R
+T:Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigFlip | TriggerDescription$ At the beginning of your upkeep, flip a coin. If it's heads and this creature has deathtouch, or it's tails and this creature has haste, create a treasure token.
+SVar:TrigFlip:DB$ FlipCoin | Defined$ You | NoCall$ True | HeadsSubAbility$ CheckDeathtouch | TailsSubAbility$ CheckHaste
+SVar:CheckDeathtouch:DB$ Token | TokenScript$ c_a_treasure_sac | ConditionDefined$ Self | ConditionPresent$ Card.withDeathtouch
+SVar:CheckHaste:DB$ Token | TokenScript$ c_a_treasure_sac | ConditionDefined$ Self | ConditionPresent$ Card.withHaste
+SVar:PaidB:Count$EachSpentToCast.B/Limit.1
+SVar:PaidR:Count$EachSpentToCast.R/Limit.1
+Oracle:If you spent black mana on this creature, it enters with a deathtouch counter. If you spent red mana on this creature, it enters with a first strike counter. If you spent both, you choose which one counter it enters with.\nAt the beginning of your upkeep, flip a coin. If it's heads and this creature has deathtouch, or it's tails and this creature has haste, create a treasure token.

@@ -1,0 +1,10 @@
+Name:The Inspector Inspector
+ManaCost:2 W
+Types:Legendary Creature Human Detective
+PT:1/2
+K:ETBReplacement:Copy:ChooseThraben:Mandatory:Battlefield:Creature.Other+YouCtrl
+SVar:ChooseThraben:DB$ NameCard | Defined$ You | ChooseFromList$ Thraben Inspector | AtRandom$ True | SubAbility$ ThrabenClone | SpellDescription$ Other creatures you control enter the battlefield as a copy of Thraben Inspector.
+SVar:ThrabenClone:DB$ Clone | CopyFromChosenName$ True | CloneTarget$ ReplacedCard
+SVar:DBCleanup:DB$ Cleanup | ClearChosenName$ True
+A:AB$ Draw | Cost$ 2 Sac<1/CARDNAME> | SpellDescription$ Draw a card.
+Oracle:Other creatures you control enter the battlefield as a copy of Thraben Inspector. (They're 1/2s with "When this creature enters the battlefield, investigate".)\n{2}, Sacrifice The Inspector Inspector: Draw a card.

@@ -1,0 +1,23 @@
+Name:Ano'thr, Equipment Commander
+ManaCost:R W
+Types:Legendary Creature Kor Warrior
+PT:2/2
+K:ETBReplacement:Other:ChooseAbility
+SVar:ChooseAbility:DB$ GenericChoice | Choices$ GainAbility1,GainAbility2,GainAbility3,GainAbility4 | SpellDescription$ As Ano'thr, Equipment Commander enters the battlefield, choose two abilities for it to gain —\n• Equipment spells you cast cost {1} less to cast.\n• Equip costs you pay cost {1} less.\n• Equipped creatures you control get +1/+1.\n• Equipped creatures you control have haste.
+SVar:GainAbility1:DB$ Animate | Defined$ Self | staticAbilities$ ReduceCostSpells | SubAbility$ Ability1Chosen | SpellDescription$ Equipment spells you cast cost {1} less to cast.
+SVar:GainAbility2:DB$ Animate | Defined$ Self | staticAbilities$ ReduceCostEquip | SubAbility$ Ability2Chosen | SpellDescription$ Equip costs you pay cost {1} less.
+SVar:GainAbility3:DB$ Animate | Defined$ Self | staticAbilities$ GrandPT | SubAbility$ Ability3Chosen | SpellDescription$ Equipped creatures you control get +1/+1.
+SVar:GainAbility4:DB$ Animate | Defined$ Self | staticAbilities$ GrandHaste | SubAbility$ Ability4Chosen | SpellDescription$ Equipped creatures you control have haste.
+SVar:Ability1Chosen:DB$ GenericChoice | Choices$ SecondAbility2,SecondAbility3,SecondAbility4
+SVar:Ability2Chosen:DB$ GenericChoice | Choices$ SecondAbility1,SecondAbility3,SecondAbility4
+SVar:Ability3Chosen:DB$ GenericChoice | Choices$ SecondAbility1,SecondAbility2,SecondAbility4
+SVar:Ability4Chosen:DB$ GenericChoice | Choices$ SecondAbility1,SecondAbility2,SecondAbility3
+SVar:SecondAbility1:DB$ Animate | Defined$ Self | staticAbilities$ ReduceCostSpells | SpellDescription$ Equipment spells you cast cost {1} less to cast.
+SVar:SecondAbility2:DB$ Animate | Defined$ Self | staticAbilities$ ReduceCostEquip | SpellDescription$ Equip costs you pay cost {1} less.
+SVar:SecondAbility3:DB$ Animate | Defined$ Self | staticAbilities$ GrandPT | SpellDescription$ Equipped creatures you control get +1/+1.
+SVar:SecondAbility4:DB$ Animate | Defined$ Self | staticAbilities$ GrandHaste | SpellDescription$ Equipped creatures you control have haste.
+SVar:ReduceCostSpells:Mode$ ReduceCost | ValidCard$ Equipment | Type$ Spell | Activator$ You | Amount$ 1 | Description$ Equipment spells you cast cost {1} less to cast.
+SVar:ReduceCostEquip:Mode$ ReduceCost | ValidCard$ Card | ValidSpell$ Activated.Equip | Activator$ You | Amount$ 1 | Description$ Equip costs you pay cost {1} less.
+SVar:GrandPT:Mode$ Continuous | Affected$ Creature.YouCtrl+equipped | AddPower$ 1 | AddToughness$ 1 | Description$ Equipped creatures you control get +1/+1.
+SVar:GrandHaste:Mode$ Continuous | Affected$ Creature.YouCtrl+equipped | AddKeyword$ Haste | Description$ Equipped creatures you control have haste.
+Oracle:As Ano'thr, Equipment Commander enters the battlefield, choose two abilities for it to gain —\n• Equipment spells you cast cost {1} less to cast.\n• Equip costs you pay cost {1} less.\n• Equipped creatures you control get +1/+1.\n• Equipped creatures you control have haste.
