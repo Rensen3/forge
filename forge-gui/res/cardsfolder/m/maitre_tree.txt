@@ -1,0 +1,34 @@
+Name:Maître Tree
+ManaCost:2 G
+Types:Creature Tree
+PT:0/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ Tempting offer — When CARDNAME enters the battlefield, create a token from the menu. Each opponent may also create a token from the menu. For each opponent who does, you create a token of the same type.\n• Treasure\n• Food\n• 1/1 green Squirrel\n• 3/3 green Beast
+SVar:TrigChoice:DB$ GenericChoice | Choices$ DBTreasure1,DBFood1,DBSquirrel1,DBBeast1 | AILogic$ FoodOrTreasure
+SVar:DBTreasure1:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ You | SubAbility$ DBRepeat | SpellDescription$ Treasure
+SVar:DBFood1:DB$ Token | TokenScript$ c_a_food_sac | TokenOwner$ You | SubAbility$ DBRepeat | SpellDescription$ Food
+SVar:DBSquirrel1:DB$ Token | TokenScript$ g_1_1_squirrel | TokenOwner$ You | SubAbility$ DBRepeat | SpellDescription$ 1/1 green Squirrel
+SVar:DBBeast1:DB$ Token | TokenScript$ g_3_3_beast | TokenOwner$ You | SubAbility$ DBRepeat | SpellDescription$ 3/3 green Beast
+SVar:DBRepeat:DB$ RepeatEach | RepeatSubAbility$ DBChoiceOpp | RepeatPlayers$ Player.Opponent | ChangeZoneTable$ True | SubAbility$ DBTreasure3
+SVar:DBChoiceOpp:DB$ GenericChoice | Defined$ Player.IsRemembered | Choices$ DBTreasure2,DBFood2,DBSquirrel2,DBBeast2,DBNothing | AILogic$ FoodOrTreasure
+SVar:DBNothing:DB$ Nothing | SpellDescription$ None
+SVar:DBTreasure2:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ Player.IsRemembered | SubAbility$ DBCountTreasure | SpellDescription$ Treasure
+SVar:DBCountTreasure:DB$ StoreSVar | SVar$ Treasure | Type$ CountSVar | Expression$ Treasure/Plus.1
+SVar:DBFood2:DB$ Token | TokenScript$ c_a_food_sac | TokenOwner$ Player.IsRemembered | SubAbility$ DBCountFood | SpellDescription$ Food
+SVar:DBCountFood:DB$ StoreSVar | SVar$ Food | Type$ CountSVar | Expression$ Food/Plus.1
+SVar:DBSquirrel2:DB$ Token | TokenScript$ g_1_1_squirrel | TokenOwner$ Player.IsRemembered | SubAbility$ DBCountSquirrel | SpellDescription$ 1/1 green Squirrel
+SVar:DBCountSquirrel:DB$ StoreSVar | SVar$ Squirrel | Type$ CountSVar | Expression$ Squirrel/Plus.1
+SVar:DBBeast2:DB$ Token | TokenScript$ g_3_3_beast | TokenOwner$ Player.IsRemembered | SubAbility$ DBCountBeast | SpellDescription$ 3/3 green Beast
+SVar:DBCountBeast:DB$ StoreSVar | SVar$ Beast | Type$ CountSVar | Expression$ Beast/Plus.1
+SVar:DBTreasure3:DB$ Token | TokenScript$ c_a_treasure_sac | TokenOwner$ You | TokenAmount$ Treasure | SubAbility$ DBResetTreasure
+SVar:DBResetTreasure:DB$ StoreSVar | SVar$ Treasure | Type$ Number | Expression$ 0 | SubAbility$ DBFood3
+SVar:DBFood3:DB$ Token | TokenScript$ c_a_food_sac | TokenOwner$ You | TokenAmount$ Food | SubAbility$ DBResetFood
+SVar:DBResetFood:DB$ StoreSVar | SVar$ Food | Type$ Number | Expression$ 0 | SubAbility$ DBSquirrel3
+SVar:DBSquirrel3:DB$ Token | TokenScript$ g_1_1_squirrel | TokenOwner$ You | TokenAmount$ Squirrel | SubAbility$ DBResetSquirrel
+SVar:DBResetSquirrel:DB$ StoreSVar | SVar$ Squirrel | Type$ Number | Expression$ 0 | SubAbility$ DBBeast3
+SVar:DBBeast3:DB$ Token | TokenScript$ g_3_3_beast | TokenOwner$ You | TokenAmount$ Beast | SubAbility$ DBResetBeast
+SVar:DBResetBeast:DB$ StoreSVar | SVar$ Beast | Type$ Number | Expression$ 0
+SVar:Treasure:Number$0
+SVar:Food:Number$0
+SVar:Squirrel:Number$0
+SVar:Beast:Number$0
+Oracle:Tempting offer — When Maître Tree enters the battlefield, create a token from the menu. Each opponent may also create a token from the menu. For each opponent who does, you create a token of the same type.\n• Treasure\n• Food\n• 1/1 green Squirrel\n• 3/3 green Beast

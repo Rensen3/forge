@@ -1,0 +1,7 @@
+Name:Red Beard
+ManaCost:no cost
+Colors:red
+Types:Artifact Equipment
+K:Equip:1
+S:Mode$ Continuous | AffectedDefined$ Equipped | Affected$ Creature | SetColor$ Red | Description$ Equipped creature is red
+Oracle:Equipped creature is red\nEquip {1}

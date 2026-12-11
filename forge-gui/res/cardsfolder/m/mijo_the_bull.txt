@@ -1,0 +1,9 @@
+Name:Mijo, the Bull
+ManaCost:2 R
+Types:Legendary Creature Ox Athlete
+PT:2/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When NICKNAME enters, create a colorless Equipment artifact token named Rock with "Equipped creature has "{1}, {T}: Sacrifice Rock: This creature deals 2 damage to any target." and equip {1}.
+SVar:TrigToken:DB$ Token | TokenScript$ rock
+R:Event$ DamageDone | ValidSource$ Card.YouCtrl,Emblem.YouCtrl | ActiveZones$ Battlefield | ValidTarget$ Player,Permanent | DamageAmount$ EQ2 | ReplaceWith$ Dmg3 | Description$ From Downtown — If a source you control would deal exactly 2 damage to a permanent or player, it deals 3 damage instead.
+SVar:Dmg3:DB$ ReplaceEffect | VarName$ DamageAmount | VarValue$ 3
+Oracle:When Mijo enters, create a colorless Equipment artifact token named Rock with "Equipped creature has "{1}, {T}: Sacrifice Rock: This creature deals 2 damage to any target." and equip {1}.\nFrom Downtown — If a source you control would deal exactly 2 damage to a permanent or player, it deals 3 damage instead.
