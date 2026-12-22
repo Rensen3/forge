@@ -398,5 +398,6 @@ F621 R Value Town @Hélio Frazão
 Armored:Armored
 [LandTypes]
 Omenpath:Omenpaths
+Ulamog's:Ulamog's
 [WalkerTypes]
 You

@@ -1,0 +1,14 @@
+Name:Processing Plant
+ManaCost:no cost
+Types:Land Ulamog's Power-Plant
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ ETBTapped | Description$ CARDNAME enters tapped.
+SVar:ETBTapped:DB$ Tap | Defined$ Self | ETB$ True
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigChangeZone | TriggerDescription$ When CARDNAME enters the battlefield, you may put a card an opponent owns from exile into that player's graveyard. If you do, untap CARDNAME. Otherwise, exile the top card of each opponent's library.
+SVar:TrigChangeZone:DB$ ChangeZone | ChangeType$ Card.OppOwn | Origin$ Exile | Destination$ Graveyard | Hidden$ True | RememberChanged$ True | Optional$ True | SubAbility$ DBUntap
+SVar:DBUntap:DB$ Untap | ConditionCheckSVar$ X | SubAbility$ DBDig
+SVar:DBDig:DB$ Dig | DigNum$ 1 | ChangeNum$ All | ConditionCheckSVar$ X | ConditionSVarCompare$ EQ0 | Defined$ Opponent | DestinationZone$ Exile | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+A:AB$ Mana | Cost$ T | Produced$ 1 | SpellDescription$ Add {C}
+A:AB$ Mana | Cost$ T | Produced$ Combo W U B | SpellDescription$ Add {W}, {U}, {B}
+SVar:X:Count$RememberedSize
+Oracle:Processing Plant enters the battlefield tapped.\nWhen Processing Plant enters the battlefield, you may put a card an opponent owns from exile into that player's graveyard. If you do, untap Processing Plant. Otherwise, exile the top card of each opponent's library.\n{T}: Add {W}, {U}, {B}, or {C}.
