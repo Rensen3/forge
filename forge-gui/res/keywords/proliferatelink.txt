@@ -1,6 +1,7 @@
 Name:Proliferatelink
 Type:SimpleKeyword
 VariantOf:Lifelink
+IsMultipleRedundant:True
 T:Mode$ DamageDealtOnce | ValidSource$ Card.Self | Execute$ TrigProliferate | Static$ True | TriggerZones$ Battlefield
 SVar:TrigProliferate:DB$ Proliferate | Amount$ X
 SVar:X:TriggerCount$DamageAmount

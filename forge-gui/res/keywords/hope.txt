@@ -1,4 +1,5 @@
 Name:Hope
 Type:SimpleKeyword
+IsMultipleRedundant:True
 R:Event$ DamageDone | ActiveZones$ Battlefield | Prevent$ True | ValidTarget$ Card.Self+attacking | Secondary$ True | Description$ KEYWORDNAME REMINDERTEXT
 ReminderText:Prevent all damage that would be dealt to attacking creatures with hope.
