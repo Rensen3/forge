@@ -1,0 +1,8 @@
+Name:Spaceship
+Type:KeywordWithAmount
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | Secondary$ True | ReplacementResult$ Updated | ReplaceWith$ DBEnterCounter | Secondary$ True | Description$ KEYWORDNAME REMINDERTEXT
+SVar:DBEnterCounter:DB$ PutCounter | Defined$ Self | CounterType$ P1P1 | ETB$ True | CounterNum$ KEYWORDAMOUNT
+R:Event$ DamageDone | ActiveZones$ Battlefield | ValidTarget$ Card.Self | ReplaceWith$ Counters | PreventionEffect$ True | AlwaysReplace$ True | Secondary$ True | Description$ KEYWORDNAME REMINDERTEXT
+SVar:Counters:DB$ RemoveCounter | Defined$ ReplacedTarget | CounterType$ P1P1 | CounterNum$ X
+SVar:X:ReplaceCount$DamageAmount
+ReminderText:This creature enters with KEYWORDAMOUNTWORD +1/+1 counters. If it would be dealt damage, remove that many +1/+1 counters instead. Its abilities are active as long as it has at least that many +1/+1 counters.

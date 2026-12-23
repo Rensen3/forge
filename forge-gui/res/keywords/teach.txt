@@ -1,0 +1,12 @@
+Name:Teach
+Type:KeywordWithCost
+ListKeyword:False
+R:Event$ Moved | ValidCard$ Card.Self | Origin$ Stack | ExcludeDestination$ Exile | ReplaceWith$ ChooseCreature | Description$ KEYWORDNAME KEYWORDSIMPLECOSTSTRING REMINDERTEXT
+SVar:ChooseCreature:DB$ ChooseCard | Choices$ Creature.YouCtrl | Mandatory$ True | ImprintChosen$ True | ConditionDefined$ Self | ConditionPresent$ Card.!token+!copiedSpell | SubAbility$ DBExile
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile
+S:Mode$ Continuous | Affected$ Card.IsImprinted | EffectZone$ Exile | AddAbility$ PlayTeached | Secondary$ True | Description$ KEYWORDNAME KEYWORDSIMPLECOSTSTRING REMINDERTEXT
+SVar:PlayTeached:AB$ Play | Cost$ T | Defined$ OriginalHost | PlayCost$ KEYWORDCOST | CopyCard$ True | SpellDescription$ Copy the exiled card. You may cast the copy for its teach cost.
+T:Mode$ ChangesZone | Origin$ Battlefield | Destination$ Any | ValidCard$ Card.IsImprinted | Static$ True | Secondary$ True | Execute$ DBCleanupImprint
+T:Mode$ ChangesZone | Origin$ Exile | Destination$ Any | ValidCard$ Card.Self | Static$ True | Secondary$ True | Execute$ DBCleanupImprint
+SVar:DBCleanupImprint:DB$ Cleanup | ClearImprinted$ True
+ReminderText:Then exile this spell taught to a creature you control. For as long as this card remains exiled, that creature has "{T}: Copy the exiled card. You may cast the copy for its teach cost."

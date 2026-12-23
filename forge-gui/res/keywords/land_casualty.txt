@@ -1,0 +1,7 @@
+Name:Land casualty
+Type:KeywordWithAmount
+IsMultipleRedundant:False
+VariantOf:Casualty
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | ReplacementResult$ Updated | ReplaceWith$ Casualty | Secondary$ True | Description$ KEYWORDNAME REMINDERTEXT
+SVar:Casualty:DB$ CopyPermanent | Defined$ Self | UnlessCost$ Sac<1/Creature.YouCtrl+powerGEKEYWORDAMOUNT/creature you control with power KEYWORDAMOUNT or greater> | UnlessPayer$ You | UnlessSwitched$ True
+ReminderText:As this land enters, you may sacrifice a creature with power 2 or greater. If you do, create a token that's a copy of this land.

@@ -1,0 +1,6 @@
+Name:Grazing type
+Type:SimpleKeyword
+R:Event$ Moved | ValidCard$ Card.Self | Destination$ Battlefield | Secondary$ True | ReplacementResult$ Updated | ReplaceWith$ DBMilk | Description$ KEYWORDNAME REMINDERTEXT
+SVar:DBMilk:DB$ PutCounter | Defined$ Self | CounterType$ MILK | ETB$ True | CounterNum$ X
+SVar:X:Count$Valid Forest.YouCtrl,Plant.YouCtrl/Times.5
+ReminderText:This creature enters the battlefield with five milk counters on it for each Forest and/or Plant you control.

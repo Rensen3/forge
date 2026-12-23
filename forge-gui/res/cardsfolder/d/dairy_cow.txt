@@ -1,0 +1,6 @@
+Name:Dairy Cow
+ManaCost:G
+Types:Creature Cow
+PT:2/1
+K:Grazing type
+Oracle:Grazing type (This creature enters the battlefield with five milk counters on it for each Forest and/or Plant you control.)

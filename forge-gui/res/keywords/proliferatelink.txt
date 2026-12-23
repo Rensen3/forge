@@ -1,0 +1,7 @@
+Name:Proliferatelink
+Type:SimpleKeyword
+VariantOf:Lifelink
+T:Mode$ DamageDealtOnce | ValidSource$ Card.Self | Execute$ TrigProliferate | Static$ True | TriggerZones$ Battlefield
+SVar:TrigProliferate:DB$ Proliferate | Amount$ X
+SVar:X:TriggerCount$DamageAmount
+ReminderText:Damage dealt by this creature also causes you to proliferate that many times. You proliferate before checking for lethal damage on creatures.

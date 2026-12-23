@@ -1,0 +1,6 @@
+Name:Shackle
+Type:KeywordWithCost
+IsMultipleRedundant:False
+ListKeyword:False
+A:AB$ Attach | Cost$ KEYWORDCOST | ValidTgts$ Creature.YouDontCtrl | TgtPrompt$ Select target creature you don't control | SorcerySpeed$ True | AILogic$ Curse | PrecostDesc$ KEYWORDNAME | SpellDescription$ REMINDERTEXT
+ReminderText:%s: Attach to target creature you don't control. Shackle only as a sorcery.

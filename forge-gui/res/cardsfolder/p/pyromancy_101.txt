@@ -1,0 +1,6 @@
+Name:Pyromancy 101
+ManaCost:R
+Types:Sorcery
+K:Teach:1 R
+A:SP$ DealDamage | NumDmg$ 1 | ValidTgts$ Any | SpellDescription$ CARDNAME deals 1 damage to any target.
+Oracle:Pyromancy 101 deals 1 damage to any target.\nTeach {1}{R} (Then exile this spell taught to a creature you control. For as long as this card remains exiled, that creature has "{T}: Copy the exiled card. You may cast the copy for its teach cost.")

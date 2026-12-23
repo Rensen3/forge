@@ -1,0 +1,7 @@
+Name:Flashforward
+Type:KeywordWithCost
+ListKeyword:False
+S:Mode$ Continuous | Affected$ Card.Self | AffectedZone$ Exile | EffectZone$ Exile | MayPlay$ True | MayPlayAltManaCost$ KEYWORDCOST
+R:Event$ Moved | ValidLKI$ Card.CastSa Spell.MayPlaySource | Origin$ Stack | ExcludeDestination$ Library | ReplaceWith$ MoveBottom | Description$ KEYWORDNAME KEYWORDSIMPLECOSTSTRING REMINDERTEXT
+SVar:MoveBottom:DB$ ChangeZone | Defined$ ReplacedCard | Origin$ Stack | Destination$ Library | LibraryPosition$ -1
+ReminderText:You may cast this card from exile for its flashforward cost. Then put it on the bottom of your library.
