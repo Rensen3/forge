@@ -1,0 +1,8 @@
+Name:Frie, Displaced in Time
+ManaCost:U B R
+Types:Legendary Creature Human Citizen
+PT:3/3
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Exile | ValidCard$ Card.warped | TriggerZones$ Battlefield | Execute$ AddTime | TriggerDescription$ Whenever a card is exiled because it was warped, put three time counters on it. It gains suspend.
+SVar:AddTime:DB$ PutCounter | Defined$ TriggeredCard | CounterNum$ 3 | CounterType$ TIME | SubAbility$ AddSuspend
+SVar:AddSuspend:DB$ Pump | Defined$ TriggeredCard | PumpZone$ Exile | KW$ Suspend | Duration$ Permanent
+Oracle:Whenever a card is exiled because it was warped, put three time counters on it. It gains suspend.
