@@ -8,7 +8,9 @@ import com.google.common.collect.Lists;
 import forge.card.mana.ManaCostParser;
 import forge.game.card.Card;
 import forge.game.card.CardCollection;
+import forge.game.card.CardFactoryUtil;
 import forge.game.cost.Cost;
+import forge.game.keyword.KeywordInterface;
 import forge.game.player.Player;
 import forge.game.spellability.OptionalCost;
 import forge.game.spellability.SpellAbility;
@@ -45,6 +47,10 @@ public class StaticAbilityAlternativeCost {
                 if (sa.isAbility()) {
                     newSA = sa.copyWithDefinedCost(cost);
                     newSA.setOriginalAbility(sa); // need to be set to get the Once Per turn Clause correct
+                } else if (stAb.hasParam("CastFaceDown")) {
+                    KeywordInterface kw = stAb.getKeyword();
+                    newSA = CardFactoryUtil.abilityCastFaceDown(sa.getCardState(), true, stAb.getParam("CastFaceDown"));
+                    newSA.setKeyword(kw);
                 } else {
                     newSA = sa.copyWithManaCostReplaced(pl, cost);
                 }
@@ -74,27 +80,29 @@ public class StaticAbilityAlternativeCost {
                     newSA.putParam("StackDescription", stAb.getParam("StackDescription"));
                 }
 
-                // makes new SpellDescription
-                final StringBuilder sb = new StringBuilder();
+                if (!stAb.hasParam("CastFaceDown")) {
+                    // makes new SpellDescription
+                    final StringBuilder sb = new StringBuilder();
 
-                // CostDesc only for ManaCost?
-                if (sa.isAbility()) {
-                    newSA.putParam("CostDesc", stAb.hasParam("CostDesc") ? ManaCostParser.parse(stAb.getParam("CostDesc")) : cost.toSimpleString());
-                    sb.append(newSA.getCostDescription());
-                }
-
-                // skip reminder text for now, Keywords might be too complicated
-                //sb.append("(").append(newKi.getReminderText()).append(")");
-                if (sa.isSpell()) {
-                    sb.append(sa.getDescription());
-                    if (source.equals(stAb.getHostCard())) {
-                        newSA.addOptionalCost(OptionalCost.AltCost);
-                        sb.append(" ("+ stAb.getParam("Description") +") ");
-                    } else {
-                        sb.append(" (by paying " + cost.toSimpleString() + " instead of its mana cost)");
+                    // CostDesc only for ManaCost?
+                    if (sa.isAbility()) {
+                        newSA.putParam("CostDesc", stAb.hasParam("CostDesc") ? ManaCostParser.parse(stAb.getParam("CostDesc")) : cost.toSimpleString());
+                        sb.append(newSA.getCostDescription());
                     }
+
+                    // skip reminder text for now, Keywords might be too complicated
+                    //sb.append("(").append(newKi.getReminderText()).append(")");
+                    if (sa.isSpell()) {
+                        sb.append(sa.getDescription());
+                        if (source.equals(stAb.getHostCard())) {
+                            newSA.addOptionalCost(OptionalCost.AltCost);
+                            sb.append(" (" + stAb.getParam("Description") + ") ");
+                        } else {
+                            sb.append(" (by paying " + cost.toSimpleString() + " instead of its mana cost)");
+                        }
+                    }
+                    newSA.setDescription(sb.toString());
                 }
-                newSA.setDescription(sb.toString());
 
                 // Support for custom cards alternative costs targeting
                 if (stAb.hasParam("Named")) {

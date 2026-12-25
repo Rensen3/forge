@@ -1,0 +1,10 @@
+Name:ReboundCreature
+DisplayName:Rebound
+Type:SimpleKeyword
+VariantOf:Rebound
+MultipleRedundant:True
+R:Event$ Moved | ValidCard$ Card.Self | Origin$ Stack | Destination$ Battlefield | ValidCause$ Spell.Self+wasCastFromHand+YouOwn+YouCtrl | ReplaceWith$ DBExile | Secondary$ True | Description$ KEYWORDNAME REMINDERTEXT
+SVar:DBExile:DB$ ChangeZone | Defined$ Self | Origin$ Stack | Destination$ Exile | RememberChanged$ True | Subability$ DBDelayedTrigger
+SVar:DBDelayedTrigger:DB$ DelayedTrigger | Mode$ Phase | Phase$ Upkeep | ValidPlayer$ You | OptionalDecider$ You | RememberObjects$ Remembered | Execute$ TrigPlay | TriggerDescription$ At the beginning of your next upkeep, you may cast CARDNAME without paying its mana cost.
+SVar:TrigPlay:DB$ Play | Defined$ DelayTriggerRememberedLKI | WithoutManaCost$ True | Optional$ True
+ReminderText:If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.

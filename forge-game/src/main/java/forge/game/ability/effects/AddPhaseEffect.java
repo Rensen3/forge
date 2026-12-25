@@ -78,6 +78,7 @@ public class AddPhaseEffect extends SpellAbilityEffect {
                 overridingSA.setActivatingPlayer(activator);
                 delTrig.setOverridingAbility(overridingSA);
                 delTrig.setSpawningAbility(sa.copy(host, true));
+                delTrig.setKeyword(sa.getKeyword());
                 extraPhase.addTrigger(delTrig);
             }
         }

@@ -1,0 +1,10 @@
+Name:Aggressive
+Type:SimpleKeyWord
+MultipleRedundant:True
+T:Mode$ Phase | Phase$ EndCombat | ValidPlayer$ You | Static$ True | FirstCombat$ True | Execute$ TrigAddCombat | TriggerZones$ Battlefield | IsPresent$ Effect.namedAggressive Keyword Effect | PresentZone$ Command | PresentCompare$ EQ0 | Static$ True | TriggerDescription$ KEYWORDNAME REMINDERTEXT
+SVar:TrigAddCombat:DB$ AddPhase | ExtraPhase$ Combat | ExtraPhaseDelayedTrigger$ DelTrigStatic | ExtraPhaseDelayedTriggerExecute$ TrigEffect | SubAbility$ CreateEffect
+SVar:CreateEffect:DB$ Effect | Name$ Aggressive Keyword Effect | Duration$ UntilEndOfCombat
+SVar:DelTrigStatic:Mode$ Phase | Static$ True | Phase$ BeginCombat | TriggerDescription$ After this combat phase, there is an additional combat phase. Only creatures with aggressive may attack during it.
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ ForbidAttack | Duration$ UntilEndOfCombat | Name$ Aggressive Combat Phase
+SVar:ForbidAttack:Mode$ CantAttack | ValidCard$ Creature.withoutAggressive | Description$ Only creatures with aggressive may attack
+ReminderText:During your turn, there is an additional combat phase after the first, and only creatures with aggressive may attack during it.

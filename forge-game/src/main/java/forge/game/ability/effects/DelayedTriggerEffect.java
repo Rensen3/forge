@@ -48,6 +48,7 @@ public class DelayedTriggerEffect extends SpellAbilityEffect {
         final Trigger delTrig = TriggerHandler.parseTrigger(mapParams, host, sa.isIntrinsic(), null);
         delTrig.setSpawningAbility(sa.copy(host, true));
         delTrig.setActiveZone(null);
+        delTrig.setKeyword(sa.getKeyword());
 
         if (sa.hasParam("RememberObjects")) {
             delTrig.addRemembered(

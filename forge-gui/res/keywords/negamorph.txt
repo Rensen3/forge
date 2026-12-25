@@ -1,0 +1,9 @@
+Name:Negamorph
+Type:KeywordWithCost
+VariantOf:Morph
+ListKeyword:False
+S:Mode$ AlternativeCost | ValidSA$ Spell.Self | EffectZone$ All | Cost$ 3 | CastFaceDown$ Morph | Description$ KEYWORDNAME KEYWORDSIMPLECOSTSTRING REMINDERTEXT
+A:ST$ SetState | Cost$ KEYWORDCOST | PrecostDesc$ KEYWORDNAME | CostDesc$ KEYWORDSIMPLECOSTSTRING | MorphUp$ True | Secondary$ True | IsPresent$ Card.Self+faceDown | Mode$ TurnFaceUp | SpellDescription$ (Turn this face up any time for its negamorph cost.) | StackDescription$  KEYWORDCOST - turn this card face up.
+R:Event$ TurnFaceUp | ValidCard$ Card.Self | ValidCause$ SpellAbility.SameKeyword | ReplaceWith$ DBCounter | Decription$ KEYWORDNAME
+SVar:DBCounter:DB$ PutCounter | CounterType$ M1M1 | CounterNum$ 1
+ReminderText:You may cast this card face down as a 2/2 creature for {3}. Turn it face up any time for its negamorph cost and put a -1/-1 counter on it.
