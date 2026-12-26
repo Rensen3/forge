@@ -1,0 +1,12 @@
+Name:Gerrard and Hanna
+ManaCost:3 W
+Types:Legendary Creature Human Soldier Artificer
+PT:3/4
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigGainLife | TriggerDescription$ Whenever CARDNAME attacks, you gain 1 life for each card in target opponent's hand. Then, choose one —\n• Return target artifact or enchantment card from your graveyard to your hand.\n• Tap up to one target creature.
+SVar:TrigGainLife:DB$ GainLife | LifeAmount$ X | ValidTgts$ Opponent | Defined$ You | SubAbility$ DBImmediateTrigger
+SVar:DBImmediateTrigger:DB$ ImmediateTrigger | Execute$ DBChoice | TriggerDescription$ Then, ABILITY
+SVar:DBChoice:DB$ Charm | Choices$ DBReturn,DBTap
+SVar:DBReturn:DB$ ChangeZone | TgtPrompt$ Choose target artifact or enchantment in your graveyard | ValidTgts$ Artifact.YouCtrl,Enchantment.YouCtrl | Origin$ Graveyard | Destination$ Hand | SpellDescription$ Return target artifact or enchantment card from your graveyard to your hand.
+SVar:DBTap:DB$ Tap | ValidTgts$ Creature | TargetMin$ 0 | TargetMax$ 1 | SpellDescription$ Tap up to one target creature.
+SVar:X:TargetedPlayer$CardsInHand
+Oracle:Whenever Gerrard and Hanna attacks, you gain 1 life for each card in target opponent's hand. Then, choose one —\n• Return target artifact or enchantment card from your graveyard to your hand.\n• Tap up to one target creature.

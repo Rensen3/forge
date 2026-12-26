@@ -1,0 +1,19 @@
+Name:Halana and Alena and Gisa and Geralf
+ManaCost:R G U B
+Types:Legendary Creature Human Ranger Wizard
+PT:3/5
+K:First strike
+K:Reach
+T:Mode$ Phase | Phase$ BeginCombat | ValidPlayer$ You | TriggerZones$ Battlefield | Execute$ TrigMill | TriggerDescription$ At the beginning of combat on your turn, mill four cards. You may choose a creature card from among them and cast it. When you do, it gains haste, becomes a Zombie in addition to its other types, and enters the battlefield with X +1/+1 counters on it, where X is CARDNAME's power.
+SVar:TrigMill:DB$ Mill | NumCards$ 4 | Defined$ You | RememberMilled$ True | SubAbility$ DBPlay
+SVar:DBPlay:DB$ Play | Valid$ Creature.IsRemembered | ValidSA$ Spell | ValidZone$ Graveyard | Controller$ You | Optional$ True | ImprintPlayed$ True | Amount$ 1 | SubAbility$ DBImmediateTrigger
+SVar:DBImmediateTrigger:DB$ ImmediateTrigger | Execute$ DBAnimate | RememberObjects$ Imprinted | ConditionDefined$ Imprinted | ConditionPresent$ Card | SubAbility$ DBCleanup | TriggerDescription$ When you do, it gains haste, becomes a Zombie in addition to its other types, and enters the battlefield with X +1/+1 counters on it, where X is CARDNAME's power.
+SVar:DBAnimate:DB$ Animate | Defined$ DelayTriggerRemembered | Keywords$ Haste | Types$ Zombie | Duration$ Permanent | SubAbility$ DBEffect
+SVar:DBEffect:DB$ Effect | ReplacementEffects$ ETBAddCounter | RememberObjects$ DelayTriggerRemembered
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True | ClearImprinted$ True
+SVar:ETBAddCounter:Event$ Moved | Origin$ Stack | Destination$ Battlefield | ValidCard$ Card.IsRemembered | ReplaceWith$ ETBAddExtraCounter | ReplacementResult$ Updated
+SVar:ETBAddExtraCounter:DB$ PutCounter | ETB$ True | Defined$ ReplacedCard | CounterType$ P1P1 | CounterNum$ X | SubAbility$ TrigRemoveSelf
+SVar:TrigRemoveSelf:DB$ ChangeZone | Defined$ Self | Origin$ Command | Destination$ Exile
+SVar:X:Count$Valid Card.EffectSource$CardPower
+DeckHas:Ability$Counters|Mill
+Oracle:First strike, reach\nAt the beginning of combat on your turn, mill four cards. You may choose a creature card from among them and cast it. When you do, it gains haste, becomes a Zombie in addition to its other types, and enters the battlefield with X +1/+1 counters on it, where X is Halana and Alena and Gisa and Geralf's power.

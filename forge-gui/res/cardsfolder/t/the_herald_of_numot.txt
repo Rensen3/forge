@@ -1,0 +1,11 @@
+Name:The Herald of Numot
+ManaCost:U R W
+Types:Legendary Creature Dragon
+PT:1/3
+K:Double Strike
+K:Vigilanc
+K:Haste
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigMake | TriggerZones$ Battlefield | TriggerDescription$ Whenever The Herald of Numot deals combat damage to a player, create a Numot, the Devastator token card and shuffle it into your library.
+SVar:TrigMake:DB$ MakeCard | TokenCard$ True | Name$ Numot, the Devastator | Amount$ 1 | Zone$ Library
+S:Mode$ Continuous, IgnoreLegendRule | ValidCard$ Permanent.namedNumot; the Devastator | Affected$ Permanent.namedNumot; the Devastator | AddKeyword$ Vigilance & Haste | Description$ Numot, the Devastators you control have vigilance and haste, and the "legend rule" doesn't apply to them.
+Oracle:Double strike, vigilance, haste\nWhenever The Herald of Numot deals combat damage to a player, create a Numot, the Devastator token card and shuffle it into your library.\nNumot, the Devastators you control have vigilance and haste, and the "legend rule" doesn't apply to them.
