@@ -1,0 +1,13 @@
+Name:Kylem All-Star
+ManaCost:3 W
+Types:Creature Human Warrior
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigMake | TriggerDescription$ When CARDNAME enters the battlefield, create a token copy of All that Glitters and attach it to this creature. (It's an aura with "enchanted creature gets +1/+1 for each artifact and/or enchantment you control.)
+SVar:TrigMake:DB$ MakeCard | Name$ All that Glitters | Zone$ None | RememberMade$ True | SubAbility$ DBCopyPerm
+SVar:DBCopyPerm:DB$ CopyPermanent | Defined$ Remembered | AttachedTo$ Self | SubAbility$ DBClearNamed
+SVar:DBClearNamed:DB$ Cleanup | ClearRemembered$ True
+S:Mode$ Continuous | Affected$ Enchantment.YouCtrl | AddType$ Artifact & Gold | AddAbility$ SacGold | Description$ Enchantments you control are Gold artifacts in addition to their other types and have "Sacrifice this artifact: Add one mana of any color."
+SVar:SacGold:AB$ Mana | Cost$ Sac<1/CARDNAME/this artifact> | Produced$ Any | SpellDescription$ Add one mana of any color.
+DeckHas:Ability$Token
+DeckHints:Type$Enchantment
+Oracle:When Kylem All-Star enters the battlefield, create a token copy of All that Glitters and attach it to this creature. (It's an aura with "enchanted creature gets +1/+1 for each artifact and/or enchantment you control.)\nEnchantments you control are Gold artifacts in addition to their other types and have "Sacrifice this artifact: Add one mana of any color."

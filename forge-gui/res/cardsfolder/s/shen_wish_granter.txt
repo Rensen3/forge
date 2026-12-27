@@ -1,0 +1,13 @@
+Name:Shen, Wish Granter
+ManaCost:1 G U R
+Types:Legendary Creature Dragon
+PT:6/6
+K:Defender
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ ScatterGlobes | IsPresent$ Effect.namedScattered Dragonstrom Globes | PresentZone$ Command | PresentCompare$ EQ0 | TriggerDescription$ When NICKNAME enters, if you haven't scattered the Dragonstorm Globes this game, scatter them. (Create seven Dragonstorm Globe token cards and shuffle them into your library.)
+SVar:ScatterGlobes:DB$ MakeCard | Defined$ You | Name$ Dragonstorm Globe | TokenCard$ True | Zone$ Library | Amount$ 7 | SubAbility$ GameTracker
+SVar:GameTracker:DB$ Effect | Name$ Scattered Dragonstrom Globes | Duration$ Permanent
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.namedDragonstorm Globe | Execute$ TrigDraw | TriggerDescription$ Whenever a permanent named Dragonstorm Globe you control enters, draw a card. Then if you control seven permanents named Dragonstorm Globe, you win the game.
+SVar:TrigDraw:DB$ Draw | SubAbility$ DBWin
+SVar:DBWin:DB$ WinsGame | Defined$ You | ConditionPresent$ Card.YouCtrl+namedDragonstorm Globe | ConditionCompare$ GE7
+Oracle:Defender, flying\nWhen Shen enters, if you haven't scattered the Dragonstorm Globes this game, scatter them. (Create seven Dragonstorm Globe token cards and shuffle them into your library.)\nWhenever a permanent named Dragonstorm Globe you control enters, draw a card. Then if you control seven permanents named Dragonstorm Globe, you win the game.

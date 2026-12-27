@@ -1,0 +1,14 @@
+Name:Rankle, Master of Pranksters
+ManaCost:2 B B
+Types:Legendary Creature Faerie Rogue
+PT:3/3
+K:Flying
+K:Haste
+T:Mode$ DamageDone | ValidSource$ Card.Self | ValidTarget$ Player | CombatDamage$ True | Execute$ TrigChoose | TriggerDescription$ Whenever CARDNAME deals combat damage to a player, choose one at random —\n• Each player creates a token that's a copy of Glen Elendra Pranksters.\n• Each player creates a token that's a copy of Pyretic Prankster.\n• Each player creates a token that's a copy of Spiteful Prankster.
+SVar:TrigChoose:DB$ GenericChoice | Choices$ MakeElendra,MakePyretic,MakeSpiteful | AtRandom$ True
+SVar:MakeElendra:DB$ MakeCard | Name$ Glen Elendra Pranksters | Zone$ None | RememberMade$ True | SubAbility$ DBCopyPerm
+SVar:MakePyretic:DB$ MakeCard | Name$ Pyretic Prankster | Zone$ None | RememberMade$ True | SubAbility$ DBCopyPerm
+SVar:MakeSpiteful:DB$ MakeCard | Name$ Spiteful Prankster | Zone$ None | RememberMade$ True | SubAbility$ DBCopyPerm
+SVar:DBCopyPerm:DB$ CopyPermanent | Defined$ Remembered | Controller$ Player | SubAbility$ DBClearNamed
+SVar:DBClearNamed:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying, haste\nWhenever Rankle, Master of Pranksters deals combat damage to a player, choose one at random —\n• Each player creates a token that's a copy of Glen Elendra Pranksters.\n• Each player creates a token that's a copy of Pyretic Prankster.\n• Each player creates a token that's a copy of Spiteful Prankster.
