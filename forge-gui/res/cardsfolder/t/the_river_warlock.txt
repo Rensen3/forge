@@ -1,0 +1,12 @@
+Name:The River Warlock
+ManaCost:1 B R G
+Types:Legendary Creature Human Warlock
+PT:1/1
+S:Mode$ Continuous | Affected$ Card.Self | AddKeyword$ Flying & Lifelink & Indestructible | Condition$ PlayerTurn | Description$ During your turn, CARDNAME has flying, lifelink, and indestructible.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigDraw | TriggerDescription$ Whenever CARDNAME attacks, you and defending player each draw a card, then discard a card. If you discarded a card with equal or greater mana value than the card that player discarded, look at their hand. Exile a nonland card from it until The River Warlock leaves the battlefield.
+SVar:TrigDraw:DB$ Draw | Defined$ You & TriggeredDefendingPlayer | NumCards$ 1 | SubAbility$ DBDiscard
+SVar:DBDiscard:DB$ Discard | Mode$ TgtChoose | Defined$ TriggeredDefendingPlayer & You | RememberDiscarded$ True | SubAbility$ DBExileCard
+SVar:DBExileCard:DB$ ChangeZone | Origin$ Hand | Destination$ Exile | ValidTgts$ Opponent | Chooser$ You | ChangeType$ Card.nonLand | ChangeNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.greatestRememberedCMC+YouOwn | IsCurse$ True | Duration$ UntilHostLeavesPlay | SubAbility$ DBCleanup
+SVar:DBCleanup:DB$ Cleanup | ClearRemembered$ True
+SVar:HasAttackEffect:TRUE
+Oracle:During your turn, The River Warlock has flying, lifelink, and indestructible.\nWhenever The River Warlock attacks, you and defending player each draw a card, then discard a card. If you discarded a card with equal or greater mana value than the card that player discarded, look at their hand. Exile a nonland card from it until The River Warlock leaves the battlefield.

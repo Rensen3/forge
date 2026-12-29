@@ -1,0 +1,11 @@
+Name:Wistful Puppeteer
+ManaCost:3 U
+Types:Creature Human Artificer
+PT:2/2
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigToken | TriggerDescription$ When CARDNAME enters the battlefield, create an Animated Role attached to up to one target noncreature artifact you control.
+SVar:TrigToken:DB$ Token | TokenScript$ role_animated | TokenOwner$ You | AttachedTo$ Targeted | ValidTgts$ Artifact.YouCtrl+nonCreature | TargetMin$ 0 | TargetMax$ 1 | TgtPrompt$ Select up to one target noncreature artifact you control
+T:Mode$ DamageDoneOnce | CombatDamage$ True | ValidSource$ Creature.Artifact+YouCtrl | TriggerZones$ Battlefield | ValidTarget$ Opponent | Execute$ TrigDraw | TriggerDescription$ Whenever one or more artifact creatures you control deal combat damage to an opponent, draw a card.
+SVar:TrigDraw:DB$ Draw
+AI:RemoveDeck:Random
+DeckNeeds:Type$Artifact
+Oracle:When Wistful Puppeteer enters the battlefield, create an Animated Role attached to up to one target noncreature artifact you control. (Enchanted permanent is a 4/4 artifact creature.)\nWhenever one or more artifact creatures you control deal combat damage to an opponent, draw a card.

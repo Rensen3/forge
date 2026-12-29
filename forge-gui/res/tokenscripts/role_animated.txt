@@ -1,0 +1,7 @@
+Name:Animated
+ManaCost:no cost
+Types:Enchantment Aura Role
+K:Enchant:Permanent
+SVar:AttachAILogic:Animate
+S:Mode$ Continuous | AffectedDefined$ AttachedBy Self | Affected$ Permanent | SetPower$ 4 | SetToughness$ 4 | AddType$ Creature & Artifact | Description$ Enchanted permanent is a 4/4 artifact creature.
+Oracle:Enchanted permanent is a 4/4 artifact creature.

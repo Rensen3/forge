@@ -1,0 +1,9 @@
+Name:Agoraphobic Phyrexian
+ManaCost:4 W
+Types:Creature Phyrexian Cleric
+PT:4/4
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self | Execute$ TrigEffect | TriggerDescription$ When CARDNAME enters the battlefield, the plane effects don't apply to this game for as long as it remains on the battlefield.
+SVar:TrigEffect:DB$ Effect | StaticAbilities$ RemovePlaneEffects | Duration$ UntilHostLeavesPlay
+SVar:RemovePlaneEffects:Mode$ Continuous | RemoveAllAbilities$ True | Affected$ Plane | AffectedZone$ Command | Description$ Plane effects don't apply to this game for as long as it remains on the battlefield
+Oracle:Flying\nWhen Agoraphobic Phyrexian enters the battlefield, the plane effects of the Unknown event don't apply to this game for as long as it remains on the battlefield.
