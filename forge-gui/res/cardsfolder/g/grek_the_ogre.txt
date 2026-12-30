@@ -1,0 +1,17 @@
+Name:Grek the Ogre
+ManaCost:3 G G
+Types:Legendary Creature Ogre
+PT:4/4
+S:Mode$ Continuous | Affected$ Card.Self | AddPower$ +X | AddToughness$ +X | Description$ Grek gets +1/+1 for each differently named token among permanents you control.
+T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigChoice | TriggerDescription$ Whenever NICKNAME attacks, create one of the following at random you don't already control: a 1/1 green Donkey creature token, a 2/2 white Cat creature token, a 3/3 green Ogre Noble token, a Swamp token, a Food token, or a Gold token.
+SVar:TrigChoice:DB$ GenericChoice | Choices$ DonkeyToken,CatToken,OgreToken,SwampToken,FoodToken,GoldToken | AtRandom$ True
+SVar:DonkeyToken:DB$ Token | TokenScript$ g_1_1_donkey | IsPresent$ Donkey.token+YouCtrl | PresentCompare$ EQ0
+SVar:CatToken:DB$ Token | TokenScript$ w_2_2_cat | IsPresent$ Cat.token+YouCtrl | PresentCompare$ EQ0
+SVar:OgreToken:DB$ Token | TokenScript$ g_3_3_ogre_noble | IsPresent$ Ogre.Noble+token+YouCtrl | PresentCompare$ EQ0
+SVar:FoodToken:DB$ Token | TokenScript$ c_a_food_sac | IsPresent$ Food.token+YouCtrl | PresentCompare$ EQ0
+SVar:GoldToken:DB$ Token | TokenScript$ c_a_gold_sac | IsPresent$ Gold.token+YouCtrl | PresentCompare$ EQ0
+SVar:SwampToken:DB$ MakeCard | Name$ Swamp | Zone$ None | RememberMade$ True | IsPresent$ Swamp.token+YouCtrl | PresentCompare$ EQ0 | SubAbility$ DBCopyPerm
+SVar:DBCopyPerm:DB$ CopyPermanent | Defined$ Remembered | SubAbility$ DBClearNamed
+SVar:DBClearNamed:DB$ Cleanup | ClearRemembered$ True
+SVar:X:Count$Valid Permanent.token+YouCtrl$DifferentCardNames
+Oracle:Grek gets +1/+1 for each differently named token among permanents you control.\nWhenever Grek attacks, create one of the following at random you don't already control: a 1/1 green Donkey creature token, a 2/2 white Cat creature token, a 3/3 green Ogre Noble token, a Swamp token, a Food token, or a Gold token.

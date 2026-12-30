@@ -1,0 +1,10 @@
+Name:The Dogronmaster
+ManaCost:2 W R G
+Types:Legendary Creature Dragon Dog
+PT:3/2
+K:Flying
+T:Mode$ ChangesZone | Origin$ Any | Destination$ Battlefield | ValidCard$ Card.Self,Dragon.Other+YouCtrl,Dog.Other+YouCtrl | Execute$ TrigMake | TriggerDescription$ Whenever CARDNAME or another Dragon or Dog enters the battlefield under your control, create a token that's a copy of the card Armadillo Cloak and attach it to that creature.
+SVar:TrigMake:DB$ MakeCard | Name$ Armadillo Cloak | Zone$ None | RememberMade$ True | SubAbility$ DBCopyPerm
+SVar:DBCopyPerm:DB$ CopyPermanent | Defined$ Remembered | AttachedTo$ TriggeredCardLKICopy | SubAbility$ DBClearNamed
+SVar:DBClearNamed:DB$ Cleanup | ClearRemembered$ True
+Oracle:Flying\nWhenever The Dogronmaster or another Dragon or Dog enters the battlefield under your control, create a token that's a copy of the card Armadillo Cloak and attach it to that creature.
