@@ -631,6 +631,9 @@ public class StaticData {
     public boolean allowCustomCardsInDecksConformance() {
         return this.allowCustomCardsInDecksConformance;
     }
+    public void setAllowCustomCardsInDecksConformance(boolean allowCustomCardsInDecksConformance) {
+        this.allowCustomCardsInDecksConformance = allowCustomCardsInDecksConformance;
+    }
 
     public void setStandardPredicate(Predicate<PaperCard> standardPredicate) { this.standardPredicate = standardPredicate; }
 
