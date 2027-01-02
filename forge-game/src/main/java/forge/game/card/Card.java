@@ -6433,8 +6433,8 @@ public class Card extends GameEntity implements Comparable<Card>, IHasSVars, ITr
         return edition.hasTag(tag, getCollectorsNumber());
     }
 
-    public final String getMostRecentSet() {
-        return StaticData.instance().getCommonCards().getCard(getPaperCard().getName()).getEdition();
+    public final PaperCard getMostRecentSet() {
+        return StaticData.instance().getCommonCards().getCard(getPaperCard().getName());
     }
 
     public final String getSetCode() {

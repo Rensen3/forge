@@ -325,6 +325,9 @@ public class CardPool extends ItemPool<PaperCard> {
         int black = 0, white = 0;
         for (Map.Entry<PaperCard, Integer> entry : this.items.entrySet()) {
             PaperCard card = entry.getKey();
+            if (card.getRules().getType().isBasicLand()) {
+                continue;
+            }
             CardEdition edition = StaticData.instance().getCardEdition(card.getEdition());
             if (edition == null)
                 continue;

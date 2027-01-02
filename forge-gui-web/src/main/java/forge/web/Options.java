@@ -97,7 +97,7 @@ public final class Options implements IHasForgeLog {
     /** The host's Excluded Sets list, with the sets grouped by edition type in desktop's order. */
     public static ExcludedSets exclusions() {
         final Set<String> excludedTags = FModel.getExcludedTags();
-        final List<ExclusionTag> tags = FModel.getEditionTags().stream()
+        final List<ExclusionTag> tags = FModel.getExcludableTags().stream()
                 .map(tag -> new ExclusionTag(tag, FModel.getTagName(tag), excludedTags.contains(tag))).toList();
         final Map<CardEdition.Type, List<ExclusionSet>> byType = new EnumMap<>(CardEdition.Type.class);
         for (final CardEdition edition : FModel.getMagicDb().getSortedEditions()) {
@@ -111,7 +111,7 @@ public final class Options implements IHasForgeLog {
     /** Saves the picker's marks. Unknown sets and tags are dropped, because they would reach the preferences file that desktop also reads. */
     public static void setExclusions(final List<String> ticked, final List<String> partly, final List<String> tags) {
         final CardEdition.Collection editions = FModel.getMagicDb().getEditions();
-        final Set<String> knownTags = FModel.getEditionTags();
+        final Set<String> knownTags = FModel.getExcludableTags();
         FModel.setExcludedEditions(ticked.stream().filter(editions::contains).toList(), partly.stream().filter(editions::contains).toList(),
                 tags.stream().filter(knownTags::contains).toList());
     }

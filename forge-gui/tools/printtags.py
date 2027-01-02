@@ -179,7 +179,7 @@ def read_scryfall(path, wanted):
                         result = attribute + ":" + result.capitalize()
                         tags[key].add(result)
                         group.add(result)
-    return tags, basics, group
+    return tags, basics, sorted(group)
 
 
 def main():

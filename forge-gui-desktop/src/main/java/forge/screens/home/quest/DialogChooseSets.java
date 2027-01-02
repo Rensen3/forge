@@ -8,7 +8,6 @@ import java.util.stream.Collectors;
 import javax.swing.*;
 
 import forge.Singletons;
-import forge.StaticData;
 import forge.toolbox.*;
 import forge.card.CardEdition;
 import forge.card.SetExclusions;
@@ -154,7 +153,7 @@ public class DialogChooseSets {
 				boolean isEnabled = null == unselectableSets || !unselectableSets.contains(code);
 				FTreeNodeData editionNode = new FTreeNodeData(ce, ce.getName(), ce.getCode());
 				if (forExclusions) {
-					Set<String> usedTags = StaticData.instance().getTagsOfGroup("Category");
+					Set<String> usedTags = FModel.getExcludableTags();
 					editionNode.detail = ce.getTags().stream().filter(usedTags::contains).map(FModel::getTagName).collect(Collectors.joining(", "));
 					editionNode.partialNote = FModel.getPartialExclusionNote(ce, excludedTags);
 					editionNode.canBePartial = editionNode.partialNote != null;
@@ -595,7 +594,7 @@ public class DialogChooseSets {
 		panel.setOpaque(false);
 		panel.add(new FTextArea(localizer.getMessage("lblExcludedSetsHelp")), "span 2, growx, gapbottom 5");
 
-		for (String tag : StaticData.instance().getTagsOfGroup("Category")) {
+		for (String tag : FModel.getExcludableTags()) {
 			FCheckBox box = new FCheckBox(localizer.getMessage("lblExcludeTag", FModel.getTagName(tag)), excludedTags.contains(tag));
 			Set<String> tagged = FModel.getEditionCodesWithTag(tag);
 			Set<String> partlyTagged = FModel.getEditionCodesWithTaggedPrints(tag);

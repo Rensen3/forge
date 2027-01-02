@@ -119,6 +119,11 @@ public abstract class PaperCardPredicates {
         return card -> StaticData.instance().getCardEdition(card.getEdition()).hasTag(tag, card.getCollectorNumber());
     }
 
+    public static Predicate<PaperCard> hasBorderColor(String color) {
+        return card -> StaticData.instance().getCardEdition(card.getEdition())
+                .getBorderColor(card.getCollectorNumber()).equals(CardEdition.BorderColor.smartValueOf(color));
+    }
+
     private static final class PredicatePrintedWithRarity implements Predicate<PaperCard> {
         private final CardRarity matchingRarity;
 

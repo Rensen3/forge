@@ -15,7 +15,6 @@ import com.badlogic.gdx.math.Vector2;
 
 import forge.Forge;
 import forge.Graphics;
-import forge.StaticData;
 import forge.adventure.util.Config;
 import forge.assets.FSkinFont;
 import forge.card.CardEdition;
@@ -62,7 +61,7 @@ public class ExcludedSetsScreen extends MultiSetSelect {
         txtSearch.setLiveChangeEvents(true);
         txtSearch.setChangedHandler(e -> filterSets());
         Set<String> excludedTags = FModel.getExcludedTags();
-        for (String tag : StaticData.instance().getTagsOfGroup("Category")) {
+        for (String tag : FModel.getExcludableTags()) {
             FCheckBox box = header.add(new FCheckBox(Forge.getLocalizer().getMessage("lblExcludeTag", FModel.getTagName(tag)),
                     excludedTags.contains(tag)));
             box.setFont(FSkinFont.get(12));
@@ -189,7 +188,7 @@ public class ExcludedSetsScreen extends MultiSetSelect {
 
     @Override
     protected String getTagText(CardEdition set) {
-        Set<String> usedTags = StaticData.instance().getTagsOfGroup("Category");
+        Set<String> usedTags = FModel.getExcludableTags();
         return set.getTags().stream().filter(usedTags::contains).map(FModel::getTagName).collect(Collectors.joining(", "));
     }
 

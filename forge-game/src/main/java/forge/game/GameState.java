@@ -1476,10 +1476,9 @@ public class GameState {
             }
 
             if (!hasSetCurSet && !c.isToken()) {
-                String recentSet = c.getMostRecentSet();
-                String collectorNumber = StaticData.instance().getCardEdition(recentSet).getCardInSet(c.getName()).get(0).collectorNumber();
-                c.setSetCode(recentSet);
-                c.setCollectorsNumber(collectorNumber);
+                PaperCard recentSet = c.getMostRecentSet();
+                c.setSetCode(recentSet.getEdition());
+                c.setCollectorsNumber(recentSet.getCollectorNumber());
             }
 
             cl.add(c);

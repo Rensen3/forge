@@ -152,18 +152,17 @@ public final class FModel {
     }
 
     /** The tags a set picker offers: every tag on whole editions or on single prints, with Universes Beyond first. */
-    public static Set<String> getEditionTags() {
+    public static Set<String> getExcludableTags() {
         Set<String> tags = SetExclusions.newCodeSet();
         for (CardEdition edition : getMagicDb().getEditions()) {
             tags.addAll(edition.getTags());
             tags.addAll(edition.getPrintTags());
         }
-        tags.remove("ClassicCrop"); // only tells mobile how to crop the art
-        Set<String> ordered = new LinkedHashSet<>();
-        if (tags.remove("UniversesBeyond"))
-            ordered.add("UniversesBeyond");
-        ordered.addAll(tags);
-        return ordered;
+        Set<String> excludableTags = new LinkedHashSet<>(StaticData.instance().getTagsOfGroup("Category"));
+        Set<String> groupedTags = StaticData.instance().getAllGroupedTags();
+        tags.removeAll(groupedTags);
+        excludableTags.addAll(tags);
+        return excludableTags;
     }
 
     /** The editions carrying the tag as a whole. */

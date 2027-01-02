@@ -848,7 +848,7 @@ public final class CardDb implements ICardDatabase, IDeckGenPool {
             if (pc.getRarity().equals(CardRarity.Special))
                 continue;
             CardEdition edition = editions.get(pc.getEdition());
-            int border = isBorderMismatch(edition) ? 1 : 0;
+            int border = isBorderMismatch(pc, edition) ? 1 : 0;
             int language = isPreferredLanguagePrint(pc, edition) ? 0 : 1;
             int frame = -1;
             if (best != null) {
@@ -879,10 +879,10 @@ public final class CardDb implements ICardDatabase, IDeckGenPool {
         return best != null ? best : cards.iterator().next();
     }
 
-    private boolean isBorderMismatch(CardEdition edition) {
+    private boolean isBorderMismatch(PaperCard pc, CardEdition edition) {
         if (defaultCardArtPreference == null || !defaultCardArtPreference.blackBorderOnly)
             return false;
-        return edition != null && edition.getBorderColor() != CardEdition.BorderColor.BLACK;
+        return edition != null && edition.getBorderColor(pc.getCollectorNumber()) != CardEdition.BorderColor.BLACK;
     }
 
     private boolean isPreferredLanguagePrint(PaperCard pc, CardEdition edition) {

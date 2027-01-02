@@ -26,6 +26,7 @@ import java.util.function.BiPredicate;
 import java.util.function.IntConsumer;
 import java.util.function.Predicate;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 /**
  * The class holding game invariants, such as cards, editions, game formats. All that data, which is not supposed to be changed by player
@@ -413,6 +414,10 @@ public class StaticData {
 
     public Set<String> getTagsOfGroup(String group) {
         return this.printTagGroups.get(group);
+    }
+
+    public Set<String> getAllGroupedTags() {
+        return this.printTagGroups.values().stream().flatMap(Collection::stream).collect(Collectors.toSet());
     }
 
     private CardRules getOrReadRules(String cardName) {
@@ -903,7 +908,7 @@ public class StaticData {
             if (pc.getRarity() == CardRarity.Special || commonCards.isPrintExcluded(pc))
                 continue;
             CardEdition ed = editions.get(pc.getEdition());
-            if (ed == null || ed.getDate() == null || (border != null && ed.getBorderColor(card.getCollectorNumber()) != border))
+            if (ed == null || ed.getDate() == null || (border != null && ed.getBorderColor(pc.getCollectorNumber()) != border))
                 continue;
             if (legal != null && !legal.test(pc))
                 continue;
@@ -1034,7 +1039,7 @@ public class StaticData {
                 final int rankLimit = maxRank;
                 Predicate<PaperCard> rankFilter = pc -> {
                     CardEdition ed = editions.get(pc.getEdition());
-                    return ed != null && ed.getBorderColor(card.getCollectorNumber()) == CardEdition.BorderColor.BLACK
+                    return ed != null && ed.getBorderColor(pc.getCollectorNumber()) == CardEdition.BorderColor.BLACK
                             && userPreference.getEditionRank(ed) <= rankLimit;
                 };
                 PaperCard altCard = searchAlternativeCardCandidateWithFilter(card, isCardArtPreferenceLatestArt,

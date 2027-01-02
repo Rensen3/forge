@@ -1,5 +1,6 @@
 package forge.itemmanager;
 
+import forge.StaticData;
 import forge.card.CardRules;
 import forge.card.CardRulesPredicates;
 import forge.card.CardSplitType;
@@ -458,18 +459,19 @@ public abstract class AdvancedSearchParser {
                             break;
 
                         default:
-                            predicate = PaperCardPredicates.hasTag(valueStr.toLowerCase());
+                            if (StaticData.instance().getAllGroupedTags().stream().anyMatch(tag -> tag.equalsIgnoreCase(valueStr)))
+                                predicate = PaperCardPredicates.hasTag(valueStr);
                     }
                 }
                 break;
             case "border":
                 if (opUsed.equals(":") || opUsed.equals("=")) {
-                    predicate = PaperCardPredicates.hasTag("BorderColor:" + valueStr.toLowerCase());
+                    predicate = PaperCardPredicates.hasBorderColor(valueStr);
                 }
                 break;
             case "watermark":
                 if (opUsed.equals(":") || opUsed.equals("=")) {
-                    predicate = PaperCardPredicates.hasTag("Watermark:" + valueStr.toLowerCase());
+                    predicate = PaperCardPredicates.hasTag("Watermark:" + valueStr);
                 }
                 break;
         }
